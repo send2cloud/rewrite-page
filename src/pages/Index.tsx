@@ -4,6 +4,7 @@ import { toast } from "@/components/ui/use-toast";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { StyleGrid } from "@/components/home/StyleGrid";
 import { UrlForm } from "@/components/home/UrlForm";
+import SiteFooter from "@/components/SiteFooter";
 import { validateUrl, stripProtocol } from "@/core/url";
 
 const SAMPLE_URLS = [
@@ -90,10 +91,10 @@ const Index = () => {
           />
         </div>
 
-        <footer className="mt-20 text-center text-xs text-muted-foreground/60 space-y-1">
-          <p>A creative experiment. No data is stored. Content is processed on‑the‑fly and never saved.</p>
-          <p>Summaries are AI‑generated and may be inaccurate. Original content belongs to its respective owners. Fair use.</p>
-        </footer>
+        <SiteFooter className="mt-20 text-muted-foreground/70">
+          <p>A creative experiment. Nothing you rewrite is saved.</p>
+          <p>Rewrites are AI‑generated and may be inaccurate. Original content belongs to its owners. Not affiliated with any publisher.</p>
+        </SiteFooter>
       </main>
     </div>
   );

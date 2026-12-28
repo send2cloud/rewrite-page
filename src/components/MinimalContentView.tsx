@@ -5,6 +5,7 @@ import ContentStateDisplay from '@/components/common/ContentStateDisplay';
 import LetterJuggler from '@/components/distill/LetterJuggler';
 import { ArrowLeft, Share2, Check, Copy, Twitter } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import SiteFooter from '@/components/SiteFooter';
 
 interface MinimalContentViewProps {
   content: string;
@@ -124,6 +125,12 @@ const MinimalContentView = ({ content, isLoading, error, style = 'standard' }: M
         <div className="p-4 max-w-2xl mx-auto">
           <PlainTextDisplay content={processedContent} asPlainText={true} />
         </div>
+      )}
+
+      {!isLoading && (
+        <SiteFooter className="max-w-2xl mx-auto px-4 pt-10 pb-10">
+          <p>AI‑generated rewrite. May be inaccurate. Not affiliated with the original publisher.</p>
+        </SiteFooter>
       )}
     </div>
   );
