@@ -73,8 +73,8 @@ const Terms = () => (
 
     <h2>9. Governing law</h2>
     <p>
-      These terms are governed by the laws of the place where the operator of {LEGAL.siteName} is based, and
-      disputes go to the courts there, unless the law where you live gives you rights that can't be waived.
+      These terms are governed by the laws of {LEGAL.governingLaw}, and disputes go to the courts there, unless
+      the law where you live gives you rights that can't be waived.
     </p>
 
     <h2>10. Contact</h2>
