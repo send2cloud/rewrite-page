@@ -1,7 +1,10 @@
 import { AppError, Env } from './types';
 import { parseRewriteRequest, USAGE } from './request';
 import { readPage } from './content/reader';
+import { HtmlConverter } from './content/converter';
 import { DirectPageSource, MarkdownNewSource } from './content/sources';
+import { BrowserPageSource } from './content/browserSource';
+import { WaybackSource } from './content/waybackSource';
 import { rewriteContent } from './rewriter';
 
 const corsHeaders = {
@@ -23,7 +26,15 @@ export default {
         const wantsJson = request.method === 'POST';
         try {
             const { url, style } = await parseRewriteRequest(request);
-            const originalContent = await readPage(url, [new DirectPageSource(env.AI), new MarkdownNewSource()]);
+            const converter = new HtmlConverter(env.AI);
+            // Tried in order: fastest and cheapest first, slower workarounds only when a site blocks us.
+            const sources = [
+                new DirectPageSource(converter),
+                new MarkdownNewSource(),
+                new BrowserPageSource(env.BROWSER, converter),
+                new WaybackSource(converter),
+            ];
+            const originalContent = await readPage(url, sources);
             const summary = await rewriteContent(env.AI, env.AI_MODEL, originalContent, style);
             return wantsJson ? json({ originalContent, summary }) : text(summary);
         } catch (e) {

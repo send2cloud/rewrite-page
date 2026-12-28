@@ -6,8 +6,8 @@ This branch introduces a brand new backend implementation using **Cloudflare Wor
 
 1. **Native page fetching (no middleman)**
    - The worker fetches the target page itself, strips menus/scripts with `HTMLRewriter`, and converts it with `env.AI.toMarkdown()`.
-   - `markdown.new` is only a backup for sites that refuse direct requests; it is shared and rate-limited (429), so it is never first.
-   - Sites behind strict bot protection (e.g. NPR, AP) refuse both and return a clear error.
+   - If a site refuses, the worker tries in order: `markdown.new`, a real browser via Cloudflare Browser Rendering (`BROWSER` binding), then the Internet Archive's latest copy.
+   - Sites with the strictest bot protection (e.g. Reuters, NYT, WSJ) still refuse all four and return a clear error.
 
 2. **Cloudflare Workers AI Model**
    - The model id lives in `wrangler.jsonc` (`vars.AI_MODEL`), so it can be swapped without code changes when Cloudflare retires a model.

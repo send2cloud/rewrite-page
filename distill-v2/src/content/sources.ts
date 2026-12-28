@@ -1,5 +1,5 @@
-import { AppError, Ai } from '../types';
-import { htmlToText, pickMainContent, stripNoise } from './html';
+import { AppError } from '../types';
+import { HtmlConverter } from './converter';
 
 /** Anything that can turn a web address into readable markdown/text. */
 export interface PageSource {
@@ -7,9 +7,9 @@ export interface PageSource {
     read(url: string): Promise<string>;
 }
 
-const MAX_HTML_CHARS = 5_000_000;
-const TIMEOUT_MS = 15_000;
-const BROWSER_HEADERS = {
+export const MAX_HTML_CHARS = 5_000_000;
+export const TIMEOUT_MS = 15_000;
+export const BROWSER_HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
     'Accept': 'text/markdown, text/html;q=0.9, text/plain;q=0.8, */*;q=0.1',
     'Accept-Language': 'en-US,en;q=0.9',
@@ -19,7 +19,7 @@ const BROWSER_HEADERS = {
 export class DirectPageSource implements PageSource {
     readonly name = 'direct';
 
-    constructor(private readonly ai: Ai) {}
+    constructor(private readonly converter: HtmlConverter) {}
 
     async read(url: string): Promise<string> {
         const response = await fetch(url, { headers: BROWSER_HEADERS, redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -31,15 +31,7 @@ export class DirectPageSource implements PageSource {
         if (type.includes('markdown') || type.includes('text/plain')) return body;
         if (!type.includes('html')) throw new AppError(`Unsupported content type: ${type || 'unknown'}`, 'CONTENT_ERROR', 415);
 
-        const html = pickMainContent(await stripNoise(body));
-        try {
-            const result = await this.ai.toMarkdown({ name: 'page.html', blob: new Blob([html], { type: 'text/html' }) });
-            if (result.format !== 'error' && result.data?.trim()) return result.data;
-            console.warn('toMarkdown returned nothing usable:', result.error);
-        } catch (e) {
-            console.warn('toMarkdown failed, using plain text:', (e as Error).message);
-        }
-        return htmlToText(html);
+        return this.converter.toReadable(body);
     }
 }
 

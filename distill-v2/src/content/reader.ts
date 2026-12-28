@@ -21,5 +21,5 @@ export async function readPage(url: string, sources: PageSource[]): Promise<stri
         }
     }
     console.error(`Could not read ${url}:`, failures.join(' | '));
-    throw new AppError(`Could not fetch readable content from ${url}. ${failures.join('; ')}`.trim(), 'CONNECTION_ERROR', 502);
+    throw new AppError("This site blocks automated readers, so we couldn't fetch the page. Try a different link.", 'CONNECTION_ERROR', 502);
 }
