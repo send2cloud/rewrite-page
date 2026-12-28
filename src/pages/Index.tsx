@@ -7,10 +7,10 @@ import { UrlForm } from "@/components/home/UrlForm";
 import { validateUrl, stripProtocol } from "@/core/url";
 
 const SAMPLE_URLS = [
-  'text.npr.org/g-s1-111202',
-  'text.npr.org/g-s1-111138',
-  'text.npr.org/nx-s1-5720948',
-  'text.npr.org/nx-s1-5721208',
+  'lite.cnn.com/2026/12/28/world/girl-dinner-diaries-reddit',
+  'lite.cnn.com/2026/12/26/us/colorado-cold-case-murder-charges',
+  'lite.cnn.com/2026/12/28/americas/cubas-drone-missile-programs-what-we-know-intl',
+  'lite.cnn.com/2026/12/28/politics/democrats-trump-cuba-strikes-congress',
 ];
 
 const Index = () => {
