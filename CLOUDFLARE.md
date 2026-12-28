@@ -6,7 +6,7 @@ This branch introduces a brand new backend implementation using **Cloudflare Wor
 
 1. **Native page fetching (no middleman)**
    - The worker fetches the target page itself, strips menus/scripts with `HTMLRewriter`, and converts it with `env.AI.toMarkdown()`.
-   - If a site refuses, the worker tries in order: `markdown.new`, a real browser via Cloudflare Browser Rendering (`BROWSER` binding), then the Internet Archive's latest copy.
+   - If a site refuses, the worker tries in order: `markdown.new`, a real browser via Cloudflare Browser Rendering (`BROWSER` binding), then the Internet Archive's latest copy, then treg (paid, only if the `TREG_TOKEN` secret is set on the worker).
    - Sites with the strictest bot protection (e.g. Reuters, NYT, WSJ) still refuse all four and return a clear error.
 
 2. **Cloudflare Workers AI Model**

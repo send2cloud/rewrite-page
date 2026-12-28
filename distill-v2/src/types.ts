@@ -2,6 +2,8 @@ export interface Env {
     AI: Ai;
     /** Cloudflare Browser Rendering: a real browser for sites that refuse plain requests. */
     BROWSER: unknown;
+    /** Optional worker secret. Without it the paid treg fallback is skipped. */
+    TREG_TOKEN?: string;
     /** Workers AI model id, set in wrangler.jsonc so it can change without touching code. */
     AI_MODEL: string;
 }

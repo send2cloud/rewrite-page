@@ -5,6 +5,7 @@ import { HtmlConverter } from './content/converter';
 import { DirectPageSource, MarkdownNewSource } from './content/sources';
 import { BrowserPageSource } from './content/browserSource';
 import { WaybackSource } from './content/waybackSource';
+import { TregSource } from './content/tregSource';
 import { rewriteContent } from './rewriter';
 
 const corsHeaders = {
@@ -33,6 +34,7 @@ export default {
                 new MarkdownNewSource(),
                 new BrowserPageSource(env.BROWSER, converter),
                 new WaybackSource(converter),
+                new TregSource(env.TREG_TOKEN, converter),
             ];
             const originalContent = await readPage(url, sources);
             const summary = await rewriteContent(env.AI, env.AI_MODEL, originalContent, style);
