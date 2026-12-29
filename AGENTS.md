@@ -7,3 +7,4 @@
 - The Workers AI model id is configuration (`vars.AI_MODEL` in `wrangler.jsonc`), never a code constant. Why: Cloudflare deprecates models.
 - Deploys must keep existing worker secrets (`keep_bindings: ["secret_text"]` when uploading through the API). Why: `TREG_TOKEN` lives only in Cloudflare.
 - POST errors return HTTP 200 with `{ error, errorCode }`; the web app reads errors from the body.
+- Frontend behavior tests use Vitest with jsdom and Testing Library; mock external services, not page components. Why: verify the actual user journey without making live rewrite calls.

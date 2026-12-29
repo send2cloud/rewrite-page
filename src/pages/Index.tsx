@@ -16,7 +16,7 @@ const SAMPLE_URLS = [
 
 const Index = () => {
   const [url, setUrl] = useState(() => SAMPLE_URLS[Math.floor(Math.random() * SAMPLE_URLS.length)]);
-  const [isValidUrl, setIsValidUrl] = useState(true);
+  const isValidUrl = validateUrl(url);
   const [customStyle, setCustomStyle] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
@@ -33,25 +33,19 @@ const Index = () => {
     }
   }, [location.pathname]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const input = e.target.value;
-    setUrl(input);
-    setIsValidUrl(validateUrl(input));
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isValidUrl) {
       toast({ title: "Invalid URL", description: "Please enter a valid URL", variant: "destructive" });
       return;
     }
-    const clean = stripProtocol(url);
+    const clean = stripProtocol(url.trim());
     navigate(customStyle.trim() ? `/${customStyle.trim()}/${clean}` : `/tldr/${clean}`);
   };
 
   const handleStyleClick = (styleId: string) => {
     if (isValidUrl) {
-      navigate(`/${styleId}/${stripProtocol(url)}`);
+      navigate(`/${styleId}/${stripProtocol(url.trim())}`);
     } else {
       setCustomStyle(styleId);
     }
@@ -76,7 +70,7 @@ const Index = () => {
           url={url}
           customStyle={customStyle}
           isValidUrl={isValidUrl}
-          onUrlChange={handleInputChange}
+          onUrlChange={setUrl}
           onStyleChange={(e) => setCustomStyle(e.target.value)}
           onSubmit={handleSubmit}
         />

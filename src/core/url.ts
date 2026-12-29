@@ -10,8 +10,10 @@ export function normalizeUrl(rawUrl: string): string {
 }
 
 export function validateUrl(input: string): boolean {
+    const trimmed = input.trim();
+    if (!trimmed) return false;
     try {
-        const urlToCheck = input.startsWith('http') ? input : `http://${input}`;
+        const urlToCheck = /^https?:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
         new URL(urlToCheck);
         return true;
     } catch {

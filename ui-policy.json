@@ -1,0 +1,79 @@
+{
+  "fonts": [
+    "Noto Sans",
+    "Noto Serif",
+    "system-ui",
+    "sans-serif",
+    "Georgia",
+    "serif"
+  ],
+  "fontSizes": [
+    12,
+    14,
+    16,
+    18,
+    20,
+    24,
+    30,
+    36,
+    48,
+    60
+  ],
+  "typeRules": [
+    {
+      "selector": "h1",
+      "sizes": [
+        30,
+        36
+      ]
+    },
+    {
+      "selector": "h2",
+      "sizes": [
+        14
+      ]
+    },
+    {
+      "selector": "button, [role=button]",
+      "sizes": [
+        14,
+        16
+      ]
+    }
+  ],
+  "minControlSize": 15,
+  "controlSizeRules": [],
+  "minControlGap": 8,
+  "controlGapRules": [],
+  "minControlInset": 8,
+  "minControlContentGap": 4,
+  "controlContainers": [
+    "[data-ui-container]"
+  ],
+  "contentInsetRules": [],
+  "iconSizeRules": [],
+  "fullImageSelectors": [],
+  "minLayoutGap": 8,
+  "alignmentRules": [],
+  "layoutSeparationRules": [],
+  "bannedCopy": [
+    "unlock your potential",
+    "seamlessly",
+    "game-changing"
+  ],
+  "viewports": [
+    {
+      "width": 466,
+      "height": 678
+    },
+    {
+      "width": 1280,
+      "height": 1800
+    }
+  ],
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
+  "exceptions": []
+}
