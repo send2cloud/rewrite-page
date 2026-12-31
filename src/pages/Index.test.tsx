@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Index from './Index';
@@ -22,6 +22,26 @@ beforeEach(() => {
 });
 
 describe('replace a sample link', () => {
+  it('rotates across 20 distinct sample links from multiple sources', () => {
+    const random = vi.spyOn(Math, 'random');
+    const samples = new Set<string>();
+    try {
+      for (let index = 0; index < 20; index += 1) {
+        random.mockReturnValue((index + 0.5) / 20);
+        openHome();
+        samples.add((screen.getByLabelText('Page URL') as HTMLInputElement).value);
+        expect(screen.getByRole('button', { name: /^Rewrite$/ })).toBeEnabled();
+        cleanup();
+      }
+      expect(samples.size).toBe(20);
+      expect(new Set([...samples].map(url => new URL(`https://${url}`).hostname))).toEqual(
+        new Set(['lite.cnn.com', 'www.theguardian.com', 'www.bbc.com', 'www.nasa.gov'])
+      );
+    } finally {
+      random.mockRestore();
+    }
+  });
+
   it('starts rewriting the pasted link with one modifier tap and no submit', async () => {
     readText.mockResolvedValue('  https://example.com/my-article  ');
     openHome();

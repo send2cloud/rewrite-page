@@ -8,10 +8,26 @@ import SiteFooter from "@/components/SiteFooter";
 import { validateUrl, stripProtocol } from "@/core/url";
 
 const SAMPLE_URLS = [
-  'lite.cnn.com/2026/12/28/world/girl-dinner-diaries-reddit',
-  'lite.cnn.com/2026/12/26/us/colorado-cold-case-murder-charges',
-  'lite.cnn.com/2026/12/28/americas/cubas-drone-missile-programs-what-we-know-intl',
-  'lite.cnn.com/2026/12/28/politics/democrats-trump-cuba-strikes-congress',
+  'lite.cnn.com/2026/12/31/travel/ocmulgee-mounds-national-park-georgia',
+  'lite.cnn.com/2026/12/31/health/blue-zones-longevity-neighborhoods',
+  'lite.cnn.com/2026/12/30/tech/us-government-ai-encryption-cryptography',
+  'lite.cnn.com/2026/12/30/travel/tsa-top-finds-2026',
+  'lite.cnn.com/2026/12/29/health/dental-insurance-missing-tooth-clause',
+  'www.theguardian.com/lifeandstyle/2026/dec/31/you-be-the-judge-should-my-wife-stop-leaving-cups-all-over-the-house',
+  'www.theguardian.com/lifeandstyle/2026/dec/31/the-resolution-i-kept-i-vowed-to-never-waste-money-again',
+  'www.theguardian.com/world/2026/dec/31/obama-cuba-negotiator-ricardo-zuniga-trump-airstrikes-escalation',
+  'www.bbc.com/news/articles/cwlyy8dexke3o',
+  'www.bbc.com/news/articles/ckz66dxqwvqyo',
+  'www.bbc.com/news/articles/cr622xg3x9z9o',
+  'www.bbc.com/news/articles/crvgg8qxqn5wo',
+  'www.bbc.com/news/articles/c6zjjnpp0nmko',
+  'www.bbc.com/news/articles/c9p88knenvzeo',
+  'www.bbc.com/news/articles/c39ww88kpjpro',
+  'www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/',
+  'www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/',
+  'www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/',
+  'www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/',
+  'www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/',
 ];
 
 const Index = () => {
