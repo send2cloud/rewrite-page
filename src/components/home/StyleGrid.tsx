@@ -42,17 +42,18 @@ export const StyleGrid = ({ selectedStyle, onStyleClick }: StyleGridProps) => {
   const [shuffled] = React.useState(() => shuffle(STYLES));
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" role="group" aria-labelledby="modifier-heading" aria-describedby="modifier-help">
       {shuffled.map(style => (
         <button
           key={style.id}
           type="button"
+          aria-pressed={selectedStyle === style.id}
           onClick={() => onStyleClick(style.id)}
           className={cn(
-            "px-3 py-1.5 rounded-full text-sm border transition-colors",
+            "min-h-11 px-4 py-2 rounded-full text-sm border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             selectedStyle === style.id
               ? "border-primary bg-primary text-primary-foreground"
-              : "border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+              : "border-border text-foreground hover:bg-muted hover:border-foreground/30"
           )}
         >
           {style.label}

@@ -22,6 +22,15 @@ beforeEach(() => {
 });
 
 describe('replace a sample link', () => {
+  it('starts rewriting the pasted link with one modifier tap and no submit', async () => {
+    readText.mockResolvedValue('  https://example.com/my-article  ');
+    openHome();
+    fireEvent.click(screen.getByRole('button', { name: /^Paste link$/ }));
+    await waitFor(() => expect(screen.getByLabelText('Page URL')).toHaveValue('https://example.com/my-article'));
+    fireEvent.click(screen.getByRole('button', { name: /^Pirate$/ }));
+    expect(screen.getByText('Destination: /pirate/example.com/my-article')).toBeVisible();
+  });
+
   it('clears the sample, focuses the input, and disables rewriting without navigation', () => {
     openHome();
     fireEvent.click(screen.getByRole('button', { name: /^Clear$/ }));

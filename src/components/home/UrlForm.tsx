@@ -10,9 +10,10 @@ interface UrlFormProps {
   onUrlChange: (value: string) => void;
   onStyleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSubmit: (e: React.FormEvent) => void;
+  children?: React.ReactNode;
 }
 
-export const UrlForm = ({ url, customStyle, isValidUrl, onUrlChange, onStyleChange, onSubmit }: UrlFormProps) => {
+export const UrlForm = ({ url, customStyle, isValidUrl, onUrlChange, onStyleChange, onSubmit, children }: UrlFormProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const revision = useRef(0);
   const [isPasting, setIsPasting] = useState(false);
@@ -79,12 +80,13 @@ export const UrlForm = ({ url, customStyle, isValidUrl, onUrlChange, onStyleChan
         </div>
         <p id="paste-message" role="status" className={pasteMessage ? 'text-sm text-muted-foreground' : 'sr-only'}>{pasteMessage}</p>
       </div>
+      {children}
       <div className="space-y-2">
         <label htmlFor="rewrite-style" className="block text-sm font-medium">Style</label>
         <Input
           id="rewrite-style"
           type="text"
-          placeholder="e.g. larrydavid, french, gen-z…"
+          placeholder="Or write your own: Singlish, motivational…"
           value={customStyle}
           onChange={onStyleChange}
           className="h-12 min-w-0 bg-muted/50 border-border text-base md:text-base"

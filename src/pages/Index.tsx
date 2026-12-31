@@ -63,7 +63,7 @@ const Index = () => {
           Rewrite any page.
         </h1>
         <p className="text-muted-foreground mb-10 text-base">
-          Paste a URL, pick a style, read it your way.
+          Paste a link. Tap a modifier. Read it your way.
         </p>
 
         <UrlForm
@@ -73,17 +73,22 @@ const Index = () => {
           onUrlChange={setUrl}
           onStyleChange={(e) => setCustomStyle(e.target.value)}
           onSubmit={handleSubmit}
-        />
-
-        <div className="mt-16">
-          <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-widest mb-4">
-            Presets — or type anything
-          </h2>
-          <StyleGrid
-            selectedStyle={customStyle}
-            onStyleClick={handleStyleClick}
-          />
-        </div>
+        >
+          <section aria-labelledby="modifier-heading" className="space-y-3 pt-2">
+            <div className="space-y-1">
+              <h2 id="modifier-heading" className="text-sm font-medium">Choose a modifier</h2>
+              <p id="modifier-help" role="status" className="text-sm text-muted-foreground">
+                {isValidUrl
+                  ? 'Tap one to rewrite immediately. No extra step.'
+                  : 'Add a valid link first. You can still pick a modifier.'}
+              </p>
+            </div>
+            <StyleGrid
+              selectedStyle={customStyle}
+              onStyleClick={handleStyleClick}
+            />
+          </section>
+        </UrlForm>
 
         <SiteFooter className="mt-20 text-muted-foreground/70">
           <p>A creative experiment. Nothing you rewrite is saved.</p>
